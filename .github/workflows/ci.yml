@@ -12,7 +12,7 @@ jobs:
       - name: Syntax check
         working-directory: server-health-monitor
         run: |
-          for f in script/*.sh script/lib/*.sh; do
+          for f in scripts/*.sh scripts/lib/*.sh; do
             bash -n "$f"
           done
       - name: Run tests
