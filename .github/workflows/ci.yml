@@ -15,6 +15,11 @@ jobs:
           for f in scripts/*.sh scripts/lib/*.sh; do
             bash -n "$f"
           done
+      - name: ShellCheck
+        working-directory: server-health-monitor
+        run: |
+          shellcheck -x -P SCRIPTDIR:. -S warning \
+            scripts/*.sh scripts/lib/*.sh tests/*.sh
       - name: Run tests
         working-directory: server-health-monitor
         run: bash tests/run_tests.sh
