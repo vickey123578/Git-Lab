@@ -34,15 +34,18 @@ while getopts "c:h" opt; do
 done
 
 STATUS=0
+RESULTS=""
 
 run_check() {
   if ! declare -F "$1" > /dev/null; then
     log_error "Unkonwn check: ${1#check_}"
     STATUS=3
+    RESULTS="$RESULTS ${1#check_}=3"
     return
 fi
   "$1"
   local rc=$?
+  RESULTS="$RESULTS ${1#check_}=$rc"
   if (( rc > STATUS )); then
     STATUS=$rc
   fi
@@ -54,6 +57,10 @@ for name in "${LIST[@]}"; do
   run_check "check_$name"
 done
 
+REPORT_FILE="$BASE_DIR/$REPORT_DIR/summary_$(date +%F).log"
+mkdir -p "$BASE_DIR/$REPORT_DIR"
+NOW=$(date '+%F %T')
+echo "$NOW STATUS=$STATUS$RESULTS" >> "$REPORT_FILE"
 
 case $STATUS in
   0) log_info "Overall status: HEALTHY" ;;
