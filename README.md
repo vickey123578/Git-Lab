@@ -3,6 +3,9 @@
  # Git-Lab
 
 
+ ![CI](https://github.com/vickey123578/Git-Lab/actions/workflows/ci.yml/badge.svg)
+
+
  My hands-on DevOps learning lab. Each folder is a topic with 
  projects I built and documented while learning
 
