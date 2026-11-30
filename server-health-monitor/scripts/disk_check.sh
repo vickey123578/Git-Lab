@@ -1,4 +1,4 @@
-#!bin/bash
+#!/bin/bash
 check_disk() {
   local usage
   usage=$(df / | awk 'NR==2 {print $5}' | tr -d '%')

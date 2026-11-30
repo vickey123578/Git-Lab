@@ -1,4 +1,4 @@
-#!bin/bash
+#!/bin/bash
 check_memory() {
   local total avail usage
   total=$(free | awk '/Mem:/ {printf $2}')

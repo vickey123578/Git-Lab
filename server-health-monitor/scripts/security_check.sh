@@ -1,4 +1,4 @@
-#!bin/bash
+#!/bin/bash
 check_security() {
   local rc=0 fails root
   if [[ ! -r /var/log/secure ]]; then
