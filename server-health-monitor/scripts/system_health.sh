@@ -14,6 +14,9 @@ source "$SCRIPT_DIR/security_check.sh"
 LOG_DIR_PATH="$BASE_DIR/$LOG_DIR"
 mkdir -p "$LOG_DIR_PATH"
 LOG_FILE="$LOG_DIR_PATH/health_$(date +%F).log"
+OLD="+${LOG_KEEP_DAYS:-14}"
+find "$LOG_DIR_PATH" -type f -name "health_*.log" \
+  -mtime "$OLD" -delete
 
 trap 'log_error "Interrupted"; exit 3' INT TERM
 
