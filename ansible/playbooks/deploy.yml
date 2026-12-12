@@ -1,0 +1,47 @@
+---
+- name: Deploy server-health-monitor
+  hosts: monitor
+  tasks:
+    - name: Create install directory
+      ansible.builtin.file:
+        path: /opt/server-health-monitor
+        state: directory
+        mode: "0755"
+    
+
+    - name: Copy project code
+      ansible.builtin.copy:
+        src: "/root/Git-Lab/server-health-monitor/{{ item }}"
+        dest: /opt/server-health-monitor/
+        mode: preserve
+      loop:
+        - config
+        - scripts
+        - tests
+        - README.md
+
+      
+    - name: Create runtime directories
+      ansible.builtin.file:
+         path: "/opt/server-health-monitor/{{ item }}"
+         state: directory
+         mode: "0755"
+      loop:
+        - logs
+        - reports        
+        - backups   
+
+
+    - name: Schedule health check every 5 minutes
+      ansible.builtin.cron:
+        name: "server-health-monitor"
+        minute: "*/5"
+        job: "/opt/server-health-monitor/scripts/system_health.sh"
+
+
+
+
+
+
+
+
