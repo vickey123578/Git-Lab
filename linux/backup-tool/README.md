@@ -1,7 +1,7 @@
 # Backup Tool
 
 
-A simple Bash script that creates a compressed backup of a folder and keeeps only
+A simple Bash script that creates a compressed backup of a folder and keeps only
 the latest backups.
 
 
