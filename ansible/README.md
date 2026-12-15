@@ -10,7 +10,7 @@ with cron.
 - Creates /opt/server-health-monitor
 - Copies the code: config, scripts, tests and README
 - Creates the runtime folders: logs, reports and backups
-- Add a cron job that runs system_health.sh every 5 minutes
+- Adds a cron job that runs system_health.sh every 5 minutes
 
 
 
@@ -24,7 +24,7 @@ with cron.
 ## Requirements
 
 - ansible-core installed
-- the server-health-monitor projects in /root/Git-Lab
+- the server-health-monitor project in /root/Git-Lab
 
 
 
@@ -42,7 +42,7 @@ Dry run (changes nothing):
 
 Deploy:
 
-    ansible-playbook -i inventory/hsots.ini playbooks/deploy.yml
+    ansible-playbook -i inventory/hosts.ini playbooks/deploy.yml
 
 
 
