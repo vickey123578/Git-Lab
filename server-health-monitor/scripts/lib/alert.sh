@@ -8,7 +8,8 @@ send_alert() {
     log_error "alert.conf not found, mail not sent"
     return 1
   fi
-  source "$ALERT_CONF"
+ # shellcheck source=/dev/null
+ source "$ALERT_CONF"
   printf "From: %s\nTo: %s\nSubject: Health alert: status %s on %s\n\nTime: %s\nResults:%s\n" \
      "$SMTP_USER" "$ALERT_TO" "$status" "$(hostname)" "$(date '+%F %T')" "$results" |
   curl -s --max-time 20 --ssl-reqd --url "smtps://smtp.gmail.com:465" \
