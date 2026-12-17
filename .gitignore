@@ -2,3 +2,4 @@
 logs/*.log
 reports/*.json
 .DS_Store
+server-health-monitor/.last_alert_status

@@ -10,6 +10,7 @@ source "$SCRIPT_DIR/disk_check.sh"
 source "$SCRIPT_DIR/network_check.sh"
 source "$SCRIPT_DIR/service_check.sh"
 source "$SCRIPT_DIR/security_check.sh"
+source "$SCRIPT_DIR/lib/alert.sh"
 
 LOG_DIR_PATH="$BASE_DIR/$LOG_DIR"
 mkdir -p "$LOG_DIR_PATH"
@@ -72,15 +73,12 @@ case $STATUS in
   *) log_error "Overall status: ERROR" ;;
 esac
 
+STATE_FILE="$BASE_DIR/.last_alert_status"
+PREV=$(cat "$STATE_FILE" 2>/dev/null || echo 0)
+if (( STATUS > 0 && STATUS != PREV )); then
+  send_alert "$STATUS" "$RESULTS" && echo "$STATUS" > "$STATE_FILE"
+elif (( STATUS == 0 )); then
+  echo 0 > "$STATE_FILE"
+fi
+
 exit $STATUS
-
-
-
-
-
-
-
-
-
-
-
