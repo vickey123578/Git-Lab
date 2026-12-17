@@ -32,11 +32,29 @@
         - backups   
 
 
-    - name: Schedule health check every 5 minutes
+    - name: Install systemd unit files
+      ansible.builtin.copy:
+        src: "/root/Git-Lab/server-health-monitor/systemd/{{ item }}"
+        dest: "/etc/systemd/system/{{ item }}"
+        mode: "0644"
+      loop:
+        - server-health-monitor.service
+        - server-health-monitor.timer
+
+
+    - name: Enable and start the timer
+      ansible.builtin.systemd:
+        name: server-health-monitor.timer
+        enabled: true
+        state: started
+        daemon_reload: true
+
+
+    - name: Remove old cron job
       ansible.builtin.cron:
         name: "server-health-monitor"
-        minute: "*/5"
-        job: "/opt/server-health-monitor/scripts/system_health.sh"
+        state: absent
+
 
 
 

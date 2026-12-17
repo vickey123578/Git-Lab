@@ -1,0 +1,7 @@
+[Unit]
+Description=Server health monitor check
+
+
+[Service]
+Type=oneshot
+ExecStart=/opt/server-health-monitor/scripts/system_health.sh
