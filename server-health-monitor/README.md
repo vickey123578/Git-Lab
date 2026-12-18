@@ -14,7 +14,6 @@ A modular Bash tool that checks the health of a Linux server
 
 ## What it checks
 
-
  - CPU usage
  - Memory usage
  - Disk usage (/)
@@ -26,9 +25,6 @@ A modular Bash tool that checks the health of a Linux server
 
 ## Project structure
 
-
-
-
     server-health-monitor/
       config/config.conf         thresholds and settings
       scripts/system_health.sh   main script, runs the checks
@@ -37,10 +33,8 @@ A modular Bash tool that checks the health of a Linux server
       logs/                      daily log files
 
 
+
 ## Usage
-
-
-
 
      ./scripts/system_health.sh              run all checks
      ./scripts/system_health.sh -c cpu,disk  run selected checks
@@ -49,8 +43,6 @@ A modular Bash tool that checks the health of a Linux server
 
 
 ## Exit codes
-
-
 
  - 0 = healthy
  - 1 = warning
@@ -61,9 +53,7 @@ A modular Bash tool that checks the health of a Linux server
 
 ## Configuration
 
-
 Thresholds live in `config/config.conf`:
-
 
     CPU_WARNING=70
     CPU_CRITICAL=90
@@ -72,7 +62,6 @@ Thresholds live in `config/config.conf`:
     DISK_WARNING=80
     DISK_CRITICAL=90
 
-
 Ping and DNS targets, the service list and the failed login
 limits are in the same file.
 
@@ -80,8 +69,8 @@ limits are in the same file.
 
 ## Logs
 
-
 Every run is also saved to `logs/health_YYYY-MM-DD.log`.
+
 
 
 ## Requirements
@@ -89,14 +78,14 @@ Every run is also saved to `logs/health_YYYY-MM-DD.log`.
 bash, bc, systemd
 
 
-## REPORTS    
 
+## REPORTS    
 
 EACH run adds one line to `reports/summary_YYYY-MM-DD.log`: 
 
 
 
-  
+
     2026-12-02 16:01:02 STATUS=1 cpu=0 memory=0 disk=0
 
 
@@ -104,24 +93,7 @@ EACH run adds one line to `reports/summary_YYYY-MM-DD.log`:
 
 
 
-
-## Run automatically with cron
-
-
-Open the crontab with `crontab -e` and add:
-
-
-    PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-    */5 * * * * /path/to/server-health-monitor/scripts/system_health.sh
-
-
-The PATH line is needed bacause cron has a short default PATH
-and sshd lives in /usr/sbin.
-
-
-
 ## LOG cleanup
-
 
 Logs older than `LOG_KEEP_DAYS` (default 14) are deleted on each run.
 
@@ -129,6 +101,28 @@ Logs older than `LOG_KEEP_DAYS` (default 14) are deleted on each run.
 
 ## Quality checks
 
-
 GitHub Actions runs a syntax check, ShellCheck and the tests in
 `tests/run_tests.sh` on every push.
+
+
+
+## Run automatically (systemd timer)
+
+The Ansible playbook installs a systemd timer that runs the monitor every 5 minutes.
+
+Check it:
+
+    systemctl list-timers server-health-monitor.timer
+
+
+
+## Email alerts
+
+When the overall status changes from healthy to a problem, the monitor sends one email.
+
+It does not send again until the status changes, so there is no spam.
+
+Setup (done by hand, the file is never committed):
+
+- Create /etc/server-health-monitor/alert.conf with ALERT_TO, SMTP_USER and SMTP_PASS (a Gmail App Password)
+- Run chmod 600 on that file
