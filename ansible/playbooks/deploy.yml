@@ -7,7 +7,7 @@
         path: /opt/server-health-monitor
         state: directory
         mode: "0755"
-    
+
 
     - name: Copy project code
       ansible.builtin.copy:
@@ -20,16 +20,16 @@
         - tests
         - README.md
 
-      
+
     - name: Create runtime directories
       ansible.builtin.file:
-         path: "/opt/server-health-monitor/{{ item }}"
-         state: directory
-         mode: "0755"
+        path: "/opt/server-health-monitor/{{ item }}"
+        state: directory
+        mode: "0755"
       loop:
         - logs
-        - reports        
-        - backups   
+        - reports
+        - backups
 
 
     - name: Install systemd unit files
@@ -54,12 +54,3 @@
       ansible.builtin.cron:
         name: "server-health-monitor"
         state: absent
-
-
-
-
-
-
-
-
-
