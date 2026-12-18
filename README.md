@@ -1,36 +1,12 @@
+# Git-Lab
+
+![CI](https://github.com/vickey123578/Git-Lab/actions/workflows/ci.yml/badge.svg)
+
+Hands-on DevOps lab. Project 1 is one story: monitor a server, back it up, and deploy it all with Ansible.
 
 
- # Git-Lab
+## Project 1: Server health monitor
 
-
- ![CI](https://github.com/vickey123578/Git-Lab/actions/workflows/ci.yml/badge.svg)
-
-
- My hands-on DevOps learning lab. Each folder is a topic with 
- projects I built and documented while learning
-
-
- ## Projects
-
- 
- - [server-health-monitor](server-health-monitor/)
-   Modular Bash tool that checks CPU, memory, disk, network,
-   services and SSH security.
-
-
-
- ## Learning tracks
-
-
- - linux
- - networking
- - aws
- - terraform
- - ansible
- - kubernetes
-
-
- ## Author
-
-
- GitHub: https://github.com/vickey123578
+- [server-health-monitor](server-health-monitor/): modular Bash monitor (CPU, memory, disk, network, services, SSH security). Sends an email when status changes. Runs every 5 minutes with a systemd timer.   
+- [linux/backup-tool](linux/backup-tool/): Bash backup, keeps the last 7, cron at 2 AM.
+- [ansible](ansible/): playbook that deploys the monitor to /opt. Idempotent (changed=0).
