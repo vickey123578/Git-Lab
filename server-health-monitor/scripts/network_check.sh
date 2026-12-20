@@ -1,7 +1,6 @@
 #!/bin/bash
 dns_ok() {
-  local i
-  for i in 1 2 3; do
+  for _ in 1 2 3; do
     timeout 5 getent hosts "$DNS_TARGET" > /dev/null && return 0
     sleep 2
   done
